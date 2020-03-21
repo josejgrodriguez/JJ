@@ -1,20 +1,32 @@
 Ejercicio 3.
 
 Ejecutar Suma desde consola nodeJS: 
+Escribir desde consola:
 node 
+Presionar Enter
+Escribir desde consola:
 .editor 
+Presionar Enter
+Copiar y pegar el siguiente contenido:"
 function Suma(a,b){return a+b;} 
 Suma(1,2); 
+"
 Presionar Crtl D
 
 Resultado:
 3
 
 Ejecutar Producto desde consola nodeJS:
+Escribir desde consola:
 node 
+Presionar Enter
+Escribir desde consola:
 .editor 
+Presionar Enter
+Copiar y pegar el siguiente contenido:"
 function Producto(a,b){var c=20;return a*b*c;} 
 Producto(1,2); 
+"
 Presionar Crtl D
 
 Resultado:
@@ -31,4 +43,5 @@ function Propiedades(){
 return 'Nombre:'+ Persona.Nombre + ', Apellido: ' + Persona.Apellido + ', Teléfono: ' + Persona.Telefono + ', Email: ' + Persona.Email; 
 }
 
+Resultado:
 Nombre:Juan, Apellido: Perez, Teléfono: 900199703, Email: juan.perez@gmail.com
