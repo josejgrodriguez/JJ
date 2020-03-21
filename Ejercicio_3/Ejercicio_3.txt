@@ -1,0 +1,34 @@
+Ejercicio 3.
+
+Ejecutar Suma desde consola nodeJS: 
+node 
+.editor 
+function Suma(a,b){return a+b;} 
+Suma(1,2); 
+Presionar Crtl D
+
+Resultado:
+3
+
+Ejecutar Producto desde consola nodeJS:
+node 
+.editor 
+function Producto(a,b){var c=20;return a*b*c;} 
+Producto(1,2); 
+Presionar Crtl D
+
+Resultado:
+40
+
+Extraer las propiedades del objeto: 
+var Persona = { 
+'Nombre':'Juan', 
+'Apellido':'Perez', 
+'Telefono':'900199703', 
+'Email':'juan.perez@gmail.com' 
+}; 
+function Propiedades(){ 
+return 'Nombre:'+ Persona.Nombre + ', Apellido: ' + Persona.Apellido + ', Teléfono: ' + Persona.Telefono + ', Email: ' + Persona.Email; 
+}
+
+Nombre:Juan, Apellido: Perez, Teléfono: 900199703, Email: juan.perez@gmail.com
