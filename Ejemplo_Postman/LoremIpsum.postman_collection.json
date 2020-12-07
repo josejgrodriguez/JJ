@@ -1,0 +1,85 @@
+{
+	"info": {
+		"_postman_id": "132c6258-55f6-4b19-b674-531dce6a4f94",
+		"name": "LoremIpsum",
+		"description": "Esta es una API gratis y libre de acceder, que tiene sólo fines didácticos, por lo que este ejemplo es sólo para demostrar como utilizar un archivo externo y funciones almacenadas desde variables globales que hacen posible que sea un poco más mantenible y reutilizable el código de pruebas desde Postman\r\n\r\nDesde aquí inicialmente se tienen 2 variables desde el entorno de \"LoremIpsum\", que son:\r\n\r\nurl\r\nparagragh\r\nquantity\r\n\r\nCon varoles vacios inicialmente\r\n\r\nDesde un archivo insumo de tipo CSV se tienen los valores de url, paragraph y quantity que serán utilizados en el ejercicio, donde en este caso habrá un Pre-request para poder aprovechar y asignar el contenido que se lee desde el archivo a estas variables de entorno\r\n\r\nLuego desde la sección de Test habrá una invocación a una de las funcione definidas como variables global para poder ejecutar las pruebas, en este caso la variable \"validaciones_lorem\"",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Lorem",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "cc8379db-4d39-43b4-97fb-277dd2e63432",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "f019fc6e-1bbe-4ba7-ac3f-99ac3a52d1ef",
+						"exec": [
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}{{quantity}}{{paragraph}}",
+					"host": [
+						"{{url}}{{quantity}}{{paragraph}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"id": "57387f41-78fe-46c1-b3ae-fb2c2642c688",
+				"type": "text/javascript",
+				"exec": [
+					"",
+					"//Obtener url desde un CSV",
+					"//Primero se obtienen las variables de entorno que en este caso están vacias",
+					"var url = pm.environment.get(\"url\");",
+					"var paragraph = pm.environment.get(\"paragraph\");",
+					"var quantity = pm.environment.get(\"quantity\");",
+					"",
+					"//Se asigna el valor que tiene el archivo para cada columna",
+					"url = pm.iterationData.get(\"url\");",
+					"paragraph = pm.iterationData.get(\"paragraph\");",
+					"quantity = pm.iterationData.get(\"quantity\");",
+					"",
+					"//Se asina el valor obtenido del archivo a la variable de entorno",
+					"",
+					"pm.environment.set(\"url\",url);",
+					"pm.environment.set(\"paragraph\",paragraph);",
+					"pm.environment.set(\"quantity\",quantity);"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"id": "e2e917a2-a194-4ced-b269-2c4f2358e42c",
+				"type": "text/javascript",
+				"exec": [
+					"var validaciones_lorem = eval(pm.globals.get(\"validaciones_lorem\"));"
+				]
+			}
+		}
+	],
+	"protocolProfileBehavior": {}
+}

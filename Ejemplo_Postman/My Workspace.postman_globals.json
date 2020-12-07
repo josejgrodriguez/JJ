@@ -1,0 +1,84 @@
+{
+	"id": "146e52f0-fd32-4814-8e58-8a3c0f4d5eb7",
+	"values": [
+		{
+			"key": "validaciones_generales_200",
+			"value": "function validaciones_generales(){\nvar contract = JSON.parse(pm.environment.get(\"contract\"));\npm.test(\"Validación de Response Contract Schema\", function () {\n    pm.response.to.have.jsonSchema(contract);\n});\n//Validaciones Generales\npm.test(\"Validar código de respuesta 200\", function () {\n    pm.response.to.have.status(200);\n});\npm.test(\"Validar respuesta Ok, con Body y en formato Json\", function () {\n    pm.response.to.be.ok;\n    pm.response.to.be.withBody;\n    pm.response.to.be.json;\n});\npm.test(\"Validar que respuesta no tenga error\", function () {\n    pm.response.to.not.be.error;\n    pm.response.to.not.have.jsonBody(\"error\");\n});\n}\nvalidaciones_generales();",
+			"enabled": true
+		},
+		{
+			"key": "validaciones_generales_400",
+			"value": "function validaciones_generales(){\n\n//Validaciones Generales\npm.test(\"Validar código de respuesta 400\", function () {\n    pm.response.to.have.status(400);\n});\n\npm.test(\"Validar respuesta Bad Request, con Body y en formato Json\", function () {\n    pm.response.to.not.be.ok;\n    pm.response.to.be.withBody;\n    pm.response.to.be.json;\n});\npm.test(\"Validar que respuesta tenga error\", function () {\n    pm.response.to.be.error;\n    //pm.response.to.have.jsonBody(\"error\");\n});\n}\nvalidaciones_generales();",
+			"enabled": true
+		},
+		{
+			"key": "validaciones_generales_404",
+			"value": "function validaciones_generales(){\n\n//Validaciones Generales\npm.test(\"Validar código de respuesta 404\", function () {\n    pm.response.to.have.status(404);\n});\n\npm.test(\"Validar respuesta Bad Request, con Body y en formato Json\", function () {\n    pm.response.to.not.be.ok;\n    pm.response.to.be.withBody;\n    pm.response.to.be.json;\n});\npm.test(\"Validar que respuesta tenga error\", function () {\n    pm.response.to.be.error;\n    //pm.response.to.have.jsonBody(\"error\");\n});\n}\nvalidaciones_generales();",
+			"enabled": true
+		},
+		{
+			"key": "validaciones_generales_500",
+			"value": "function validaciones_generales(){\n\n//Validaciones Generales\npm.test(\"Validar código de respuesta 500\", function () {\n    pm.response.to.have.status(500);\n});\n\npm.test(\"Validar respuesta Bad Request, con Body y en formato Json\", function () {\n    pm.response.to.not.be.ok;\n    pm.response.to.be.withBody;\n    pm.response.to.be.json;\n});\npm.test(\"Validar que respuesta tenga error\", function () {\n    pm.response.to.be.error;\n    //pm.response.to.have.jsonBody(\"error\");\n});\n}\nvalidaciones_generales();",
+			"enabled": true
+		},
+		{
+			"key": "deepEqual",
+			"value": "function deepEqual(object1, object2) {\n\t  const keys1 = Object.keys(object1);\n\t  const keys2 = Object.keys(object2);\n      let count = 0;\n\n\t  for (const key of keys1) {\n        \n        for(const key2 of keys2){\n\t\tconst val1 = object1[key];\n\t\tconst val2 = object2[key2];\n\t\tconsole.log('val1: ' + JSON.stringify(val1));\n        console.log('val2: ' + JSON.stringify(val2));\n        \n\t\tif (JSON.stringify(val1) == JSON.stringify(val2)) {\n\t\t  count = count + 1;\n            }\n        console.log('count' + count);\n\t\t}\n\t  }\n        \n        if(count > 0){\n            return true;\n        }else{\n            return false;\n        }\n\t  \n\t}",
+			"enabled": true
+		},
+		{
+			"key": "validaciones_datos_respuesta",
+			"value": "function validaciones_datos_respuesta(contract_from_data_for_api){\n\t//Variable de Contrato con Valores de archivo externo\n\tvar contract_from_data = contract_from_data_for_api;\n\tvar isObject = pm.globals.get(\"isObject\");\n\tvar deepEqual = eval(pm.globals.get(\"deepEqual\"));\n\n\t//Variable con Response del Request\t\n\tvar jsondata = pm.response.json();\n\tvar result = deepEqual(jsondata,contract_from_data);\n\n\tpm.test(\"Validar que respuesta tenga los datos esperados\", function () {\n\t\tpm.expect(result).to.be.equal(true);\n\t});\n}",
+			"enabled": true
+		},
+		{
+			"key": "tokenBearer",
+			"value": "",
+			"enabled": true
+		},
+		{
+			"key": "apikeyvalue",
+			"value": "",
+			"enabled": true
+		},
+		{
+			"key": "authorizationvalue",
+			"value": "",
+			"enabled": true
+		},
+		{
+			"key": "apikey",
+			"value": "",
+			"enabled": true
+		},
+		{
+			"key": "authorization",
+			"value": "",
+			"enabled": true
+		},
+		{
+			"key": "tokenhost",
+			"value": "",
+			"enabled": true
+		},
+		{
+			"key": "tokenpath",
+			"value": "",
+			"enabled": true
+		},
+		{
+			"key": "getToken",
+			"value": "function getToken(){\nfunction encodeValue(value){\nvar arrayvalue = CryptoJS.enc.Utf8.parse(value)\nvar encoder_value = CryptoJS.enc.Base64.stringify(arrayvalue);\nreturn encoder_value;\n} \nvar apikey = pm.globals.get(\"apikeyvalue\");\n\nvar authorization = pm.globals.get(\"authorizationvalue\");\n\npm.globals.set(\"apikey\",apikey);\npm.globals.set(\"authorization\",'Basic ' + encodeValue(authorization));\n\nvar tokenhost = pm.globals.get(\"tokenhost\");\nvar tokenpath = pm.globals.get(\"tokenpath\");\npm.sendRequest(\n{\n\turl :  tokenhost + tokenpath,            \n\tmethod :  \"POST\",            \n\theader :  {                \n                \"x-api-key\":pm.globals.get(\"apikey\"),\n                \"Content-Type\":\"application/x-www-form-urlencoded\",\n                \"Authorization\":pm.globals.get(\"authorization\")            \n\t\t\t} ,\n    body : {\n                mode:\"urlencoded\",\n                urlencoded:[\n                            {key : \"grant_type\",value : \"client_credentials\", disabled: false}\n                            ]\n            }                   \n}, function (err, response) {            \n\t\t\t\t\t\t\t\tvar token = pm.globals.get(\"tokenBearer\");            \n\t\t\t\t\t\t\t\tvar data = response.json();\n                                token = data.access_token;\n\t\t\t\t\t\t\t\tpm.globals.set(\"tokenBearer\",token);       \n\t\t\t\t\t\t\t});\n}\nvar gettoken = getToken();",
+			"enabled": true
+		},
+		{
+			"key": "validaciones_lorem",
+			"value": "function validaciones_lorem(){\n//Validaciones Generales\npm.test(\"Validar código de respuesta 200\", function () {\n    pm.response.to.have.status(200);\n});\npm.test(\"Validar respuesta Ok, con Body y en formato Json\", function () {\n    pm.response.to.be.ok;\n    pm.response.to.be.withBody;\n});\npm.test(\"Validar que respuesta no tenga error\", function () {\n    pm.response.to.not.be.error;\n    pm.response.to.not.have.jsonBody(\"error\");\n});\n}\nvalidaciones_lorem();",
+			"enabled": true
+		}
+	],
+	"name": "My Workspace Globals",
+	"_postman_variable_scope": "globals",
+	"_postman_exported_at": "2020-12-07T22:35:18.154Z",
+	"_postman_exported_using": "Postman/7.36.0"
+}
