@@ -75,10 +75,45 @@
 			"key": "validaciones_lorem",
 			"value": "function validaciones_lorem(){\n//Validaciones Generales\npm.test(\"Validar código de respuesta 200\", function () {\n    pm.response.to.have.status(200);\n});\npm.test(\"Validar respuesta Ok, con Body y en formato Json\", function () {\n    pm.response.to.be.ok;\n    pm.response.to.be.withBody;\n});\npm.test(\"Validar que respuesta no tenga error\", function () {\n    pm.response.to.not.be.error;\n    pm.response.to.not.have.jsonBody(\"error\");\n});\n}\nvalidaciones_lorem();",
 			"enabled": true
+		},
+		{
+			"key": "validaciones_generales_204",
+			"value": "function validaciones_generales(){\n//Validaciones Generales\npm.test(\"Validar código de respuesta 204\", function () {\n    pm.expect(pm.response.code).to.be.oneOf([200,204]);\n\t//Se incluye el código de 200 por no poder controlar todos los estados en el response\n});\npm.test(\"Validar respuesta Ok, con Body y en formato Json\", function () {\n    pm.response.to.be.ok;\n    pm.response.to.be.withBody;\n    pm.response.to.be.json;\n});\npm.test(\"Validar que respuesta no tenga error\", function () {\n    pm.response.to.not.be.error;\n    pm.response.to.not.have.jsonBody(\"error\");\n});\n}\nvalidaciones_generales();",
+			"enabled": true
+		},
+		{
+			"key": "getValueList",
+			"value": "function getValueList(){\n\tlet responsejson = {};\npm.sendRequest(\n{\n\turl :  {{QA}}{{Pais}}{{Path}}/{{customerID}}{{API}}?documentType={{documentType}},            \n\tmethod :  \"GET\",            \n\theader :  {                \n\t\t\t\t\"Content-Type\":\"application/json\",\n\t\t\t\t\"X-channel\":\"Web,\"\n\t\t\t\t\"X-country\":\"PE,\"\n\t\t\t\t\"X-commerce\":\"BANCO\"           \n\t\t\t}                   \n}, function (err, response) {                    \n\t\t\t\t\t\t\t\tresponsejson = response.json();     \n\t\t\t\t\t\t\t});\n\treturn responsejson;\n}\ngetValueList()",
+			"enabled": true
+		},
+		{
+			"key": "getValueListAPIGee",
+			"value": "function getValueList(){\n\tlet responsejson = {};\n\tconst QA = pm.enviroment.get(\"QA\");\n\tconst Pais = pm.enviroment.get(\"Pais\");\n\tconst Path = pm.enviroment.get(\"Path\");\n\tconst customerID = pm.enviroment.get(\"customerID\");\n\tconst API = pm.enviroment.get(\"API\");\n\tconst documentType = pm.enviroment.get(\"documentType\");\n\tconst authorization = pm.enviroment.get(\"authorization\");\npm.sendRequest(\n{\n\turl :  QA + Pais + Path + '/' + customerID + API + '?documentType=' + documentType,            \n\tmethod :  \"GET\",            \n\theader :  {                \n\t\t\t\t\"Content-Type\":\"application/json\",\n\t\t\t\t\"X-channel\":\"Web\",\n\t\t\t\t\"X-country\":\"PE\",\n\t\t\t\t\"X-commerce\":\"BANCO\",\n\t\t\t\t\"authorization\":\"authorization\"\n\t\t\t}                   \n}, function (err, response) {                    \n\t\t\t\t\t\t\t\tresponsejson = response.json();     \n\t\t\t\t\t\t\t});\n\treturn responsejson;\n}\ngetValueList()",
+			"enabled": true
+		},
+		{
+			"key": "getPropertyValueList",
+			"value": "function getPropertyValueList(jsonpropertypath,json){\n\t\t\t\t\t\t\t\tvar response = json;\n\t\t\t\t\t\t\t\tconsole.log(\"Path enviado: \" + jsonpropertypath);\n\t\t\t\t\t\t\t\tconst splitpath = jsonpropertypath.split(\".\");\n\n\t\t\t\t\t\t\t\tlet joinpath = \"response[j][\"\" + splitpath.join(\"\"][\"\") + \"\"]\";\n\t\t\t\t\t\t\t\tconsole.log(\"Objeto a consultar dentro del response: \" + joinpath);\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\tlet statuslist = [];\n\t\t\t\t\t\t\t\tfor(let j in response){\n\t\t\t\t\t\t\t\t\tlet statusvalue = eval(joinpath);\n\t\t\t\t\t\t\t\t\tstatuslist.push(statusvalue);\n\t\t\t\t\t\t\t\t}\n                                console.log(\"Valores obtenidos del Objeto \" + joinpath + \": \" + statuslist);\n\t\t\t\t\t\t\t\treturn statuslist;\n}",
+			"enabled": true
+		},
+		{
+			"key": "cleanRepeatedData",
+			"value": "function cleanRepeatedData(valuelist){\n                                 let uniquevalues = valuelist.filter((val,i)=>valuelist.indexOf(val) === i);\n                                 console.log(\"Valores filtrados sin repetirse a retornar: \" + uniquevalues);\n                                 return uniquevalues;\n}",
+			"enabled": true
+		},
+		{
+			"key": "randomValue",
+			"value": "function randomValue(array){\n    const index = Math.floor(Math.random() * array.length)\n    const randomValue = array[index];\n    console.log(\"Valor al azar por retornar: \" + randomValue);\n    return randomValue;\n    }",
+			"enabled": true
+		},
+		{
+			"key": "singleStatusIDForTest",
+			"value": "function singleStatusIDForTest(apistatuslist,statusobteninedlist,errormessage){\n\tlet statusresult = [];\n\tlet statusvalue = \"\";\n\tlet apistatuslistiterator = apistatuslist;\n\tlet missingvalues = 0;\n\tlet flag = true;\n\tconst randomValue = eval(pm.globals.get(\"randomValue\"));\n\t\n\tif(apistatuslistiterator.length > statusobteninedlist.length){\n\t\tconsole.log(\"Entró en la condición\");\n\t\t/*\n\t\tmissingvalues = statusobteninedlist.length - apistatuslistiterator.length;\n\t\tconsole.log(\"Valor de la resta de valores: \" + missingvalues);\n\t\tfor(let i = 0; i < missingvalues; i++){\n\t\t\tconsole.log(\"Ingresó al for\");\n\t\t\tapistatuslistiterator.push(\"\");\n\t\t}\n\t\t*/\n\t\tapistatuslistiterator.forEach((a1)=>{\n\t\t\tconsole.log(\"Ingeresó al primer foreach: \" + a1);\n\t\t\t\t\t\t\tstatusobteninedlist.forEach((a2)=>{\n\t\t\t\t\t\t\t\tconsole.log(\"Ingeresó al segundo foreach: \" + a2);\n\t\t\t\t\t\t\t\t\t\t\t\t\tif(a1 === a2){\n\t\t\t\t\t\t\t\t\t\t\t\t\t\tconsole.log(\"Ingeresó la condición del segundo foreach\");\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tconsole.log(\"Valores a comparar: \" + a1 + \" y \" + a2 + \": \" + a1);\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tapistatuslistiterator.splice(apistatuslistiterator.indexOf(a1),1,);\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tconsole.log(\"Arreglo después de eliminar el elemento encontrado: \" + apistatuslistiterator.toString());\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t\t\t\t\t\t})\n\t\t\t\t\t\t\t});\n\t\tstatusresult = apistatuslistiterator;\n\t}else{\n\t\tconsole.log(\"Ingresó en el else del tamaño de los arreglos\");\n\t\tstatusvalue = \"Se tienen valores que no existen dentro la lista de valores esperados\";\n\t\tflag = false;\n\t}\n\t\n\t\n\t\n\tif(statusresult.length > 0 && flag === true){\n\t\tconsole.log(\"Ingeresó en la condición de tener un resultado consistente\");\n\t\t\t\t\t\t\t\tstatusvalue = randomValue(statusresult);\n\t\t} else if(statusresult.length == 0 && flag != false){\n\t\t\tconsole.log(\"Ingeresó en el else porque no hay coincidencias\");\n\t\t\t\tstatusvalue = errormessage;\n\t\t}\n\tconsole.log(\"Se retorna el valor: \" + statusvalue);\t\n\treturn statusvalue;\n\t\t//\"No se cuenta con un valor conocido para poder reemplazar y provocar el Estado 204\"\n}",
+			"enabled": true
 		}
 	],
 	"name": "My Workspace Globals",
 	"_postman_variable_scope": "globals",
-	"_postman_exported_at": "2020-12-07T22:35:18.154Z",
-	"_postman_exported_using": "Postman/7.36.0"
+	"_postman_exported_at": "2020-12-21T21:55:53.069Z",
+	"_postman_exported_using": "Postman/7.36.1"
 }
