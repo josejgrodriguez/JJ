@@ -1,0 +1,19 @@
+{
+  "name": "cypress_test",
+  "version": "1.0.0",
+  "description": "This is a simple cypress test for example",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "cypress",
+    "javascript",
+    "test"
+  ],
+  "author": "Jose Javier Gonzalez Rodriguez",
+  "license": "ISC",
+  "dependencies": {
+    "cypress": "^6.3.0"
+  }
+}
