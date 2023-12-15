@@ -13,14 +13,13 @@ namespace SpecFlowPlaywrightExample.Pages
 
         public async Task GoogleSearchResultsAssertions(String searchText)
         {
-            int countElements = await _user.Locator("//a//h3[contains(text(),´"+ searchText + "´]").CountAsync();
+            int countElements = await _user.Locator($"//a//h3[contains(text(),'{searchText}')]").CountAsync();
          
             Boolean elementsTrue = false;
                 if(countElements > 0) {
                 elementsTrue = true; 
             }
             Assertions.Equals(elementsTrue, true);
-           
         }
     }
 }
