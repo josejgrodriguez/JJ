@@ -1,0 +1,20 @@
+DOCUMENT_ID: DOC-SLA-001
+TITLE: Standard Delivery SLA Policy
+VERSION: 2.0
+STATUS: ACTIVE
+EFFECTIVE_DATE: 2026-01-01
+POLICY:
+1. Standard domestic shipments must be delivered
+ within 48 hours after dispatch.
+2. The SLA clock starts at the recorded dispatch time.
+3. A shipment is considered AT_RISK when its
+ estimated delivery time is later than its SLA
+ deadline.
+4. A shipment is considered BREACHED when its
+ actual delivery time exceeds the SLA deadline.
+5. Operations must investigate shipments at risk.
+6. If a carrier delay is confirmed, operations
+ must contact the carrier and update the customer.
+7. Critical shipments must be escalated to the
+ Operations Supervisor.
+8. An SLA exception must be documented and approved.

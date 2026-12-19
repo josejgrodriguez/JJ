@@ -1,0 +1,10 @@
+DOCUMENT_ID: DOC-DEL-003
+TITLE: Carrier & Customer Communication Policy
+VERSION: 1.1
+STATUS: ACTIVE
+EFFECTIVE_DATE: 2026-02-01
+
+POLICY:
+1. Operations must notify customers within 2 hours of confirming an AT_RISK shipment.
+2. Carrier inquiries for FakeExpress must include the shipment ID and current priority level.
+3. Warehouse inventory discrepancies must be verified before promising replacement dispatches.

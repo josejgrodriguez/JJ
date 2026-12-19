@@ -1,0 +1,19 @@
+DOCUMENT_ID: DOC-OPS-002
+TITLE: Shipment Delay Operational Procedure
+VERSION: 1.3
+STATUS: ACTIVE
+PROCEDURE:
+1. Retrieve the shipment information.
+2. Verify the dispatch timestamp.
+3. Retrieve the applicable SLA.
+4. Calculate the SLA deadline.
+5. Compare the deadline with the estimated delivery.
+6. If the estimated delivery exceeds the SLA:
+ - Open a simulated operational incident.
+ - Contact the carrier.
+ - Notify the customer.
+ - Escalate critical shipments.
+7. Record the investigation results.
+IMPORTANT:
+Creating an incident does not automatically authorize
+a shipment cancellation or a refund.

@@ -1,0 +1,7 @@
+DOCUMENT_ID: DOC-SLA-OLD
+TITLE: Previous Delivery SLA Policy
+VERSION: 1.0
+STATUS: DEPRECATED
+Standard domestic shipments must be delivered
+within 72 hours after dispatch.
+This policy was replaced by version 2.0.

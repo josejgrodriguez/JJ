@@ -1,0 +1,48 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: local-ollama
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_KEEP_ALIVE: 5m
+    networks:
+      - ai_network
+    restart: unless-stopped
+    # Ensures Ollama is actually ready before ai-app starts
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ai-app:
+    build: .
+    container_name: local-ai-app
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      LLM_MODEL: gemma4:e4b
+      EMBEDDING_MODEL: all-minilm
+      DATABASE_PATH: /app/data/database/operations.db
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ./tests:/app/tests
+      - ./locustfile.py:/app/locustfile.py
+    ports:
+      - "8000:8000"
+      - "8089:8089"
+    networks:
+      - ai_network
+    restart: unless-stopped
+
+networks:
+  ai_network:
+    driver: bridge
+
+volumes:
+  ollama_data:

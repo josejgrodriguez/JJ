@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+ollama
+chromadb
+numpy
+pydantic
+pytest
+httpx
+locust
+prometheus-client
